@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Answersheet</title>
+<style>
+  :root {
+    --ink: #243247;
+    --muted: #64748b;
+    --line: #d9e1ec;
+    --panel: #ffffff;
+    --page: #f3f6fa;
+    --accent: #315f91;
+    --accent-dark: #24496f;
+    --good: #e7f5ec;
+    --good-ink: #17643a;
+    --bad: #fff0ed;
+    --bad-ink: #a53628;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 40px;
+    background: var(--page);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+  }
+  main { max-width: 900px; margin: 0 auto; }
+  header { margin-bottom: 22px; }
+  h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 4vw, 2.15rem); }
+  .intro { color: var(--muted); margin: 0; }
+  .task {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    margin: 18px 0;
+    box-shadow: 0 3px 12px rgba(32, 54, 79, .045);
+  }
+  h2 { margin: 0 0 12px; font-size: 1.25rem; }
+  .instruction { margin: 0 0 15px; }
+  .note { color: var(--muted); font-size: .95rem; }
+  .question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid #edf1f6;
+  }
+  .question:first-of-type { border-top: 0; }
+  .question-text { flex: 1; min-width: 0; }
+  .number { font-weight: 700; margin-right: 5px; white-space: nowrap; }
+  select {
+    min-width: 94px;
+    min-height: 44px;
+    padding: 8px 30px 8px 11px;
+    border: 1.5px solid #aebdce;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  select:focus, button:focus {
+    outline: 3px solid rgba(49, 95, 145, .2);
+    outline-offset: 2px;
+    border-color: var(--accent);
+  }
+  .statement {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid #edf1f6;
+  }
+  .statement:first-of-type { border-top: 0; }
+  .statement-label { font-weight: 700; margin-right: 5px; }
+  .choices {
+    background: #f7f9fc;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin: 14px 0 8px;
+  }
+  .choices p { margin: 3px 0; }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 14px;
+  }
+  button {
+    min-height: 48px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:hover { background: var(--accent-dark); }
+  button.secondary {
+    background: #e5ebf2;
+    color: var(--ink);
+  }
+  button.secondary:hover { background: #d8e1eb; }
+  #results {
+    display: none;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: white;
+    margin-top: 14px;
+  }
+  #results.show { display: block; }
+  #score { font-size: 1.2rem; font-weight: 700; margin: 0 0 8px; }
+  .feedback { margin: 5px 0; }
+  .correct { color: var(--good-ink); }
+  .incorrect { color: var(--bad-ink); }
+  .hint { color: var(--muted); font-size: .92rem; margin-top: 10px; }
+  @media (max-width: 600px) {
+    body { padding: 14px 10px 28px; }
+    .task { padding: 16px; }
+    .question, .statement { align-items: flex-start; }
+    .question { flex-direction: column; gap: 8px; }
+    .statement { grid-template-columns: 1fr; gap: 8px; }
+    select { width: 100%; max-width: 180px; }
+  }
+  @media print {
+    body { background: white; padding: 0; }
+    .task { box-shadow: none; break-inside: avoid; }
+    .actions, #results { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Reading Answersheet</h1>
+    <p class="intro">Read the passage in class and select your answers for each task. The reading text is not included on this page.</p>
+  </header>
+
+  <section class="task" aria-labelledby="task1-title">
+    <h2 id="task1-title">Task 1</h2>
+    <p class="instruction">Reading Passage 3 has ten paragraphs labelled A–J.<br>
+    Write the correct letters A–J.</p>
+    <div class="question">
+      <div class="question-text"><span class="number">28.</span> Which paragraph explains how dogs became different in appearance from wolves?</div>
+      <select id="q28" aria-label="Answer to question 28"><option value="">Choose</option></select>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="number">29.</span> Which paragraph describes the classification of dogs into many different types?</div>
+      <select id="q29" aria-label="Answer to question 29"><option value="">Choose</option></select>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="number">30.</span> Which paragraph states the basic similarity between wolves and dogs?</div>
+      <select id="q30" aria-label="Answer to question 30"><option value="">Choose</option></select>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="number">31.</span> Which paragraph gives examples of greater human concern for animals than for people?</div>
+      <select id="q31" aria-label="Answer to question 31"><option value="">Choose</option></select>
+    </div>
+  </section>
+
+  <section class="task" aria-labelledby="task2-title">
+    <h2 id="task2-title">Task 2</h2>
+    <p class="instruction">Choose FOUR letters from A–H.</p>
+    <p class="instruction">32 33 34 35&nbsp; Which FOUR of the following statements are made in the text?</p>
+    <div class="statement">
+      <div><span class="statement-label">A.</span> In a typical camp there were many more wolves than humans.</div>
+      <select class="task2-select" data-letter="A" aria-label="Number for statement A"><option value="">Choose</option></select>
+    </div>
+    <div class="statement">
+      <div><span class="statement-label">B.</span> Neither the wolves nor the humans lived in one place for long.</div>
+      <select class="task2-select" data-letter="B" aria-label="Number for statement B"><option value="">Choose</option></select>
+    </div>
+    <div class="statement">
+      <div><span class="statement-label">C.</span> Some wolves learned to obey human leaders.</div>
+      <select class="task2-select" data-letter="C" aria-label="Number for statement C"><option value="">Choose</option></select>
+    </div>
+    <div class="statement">
+      <div><span class="statement-label">D.</span> Humans chose the most dangerous wolves to help them hunt.</div>
+      <select class="task2-select" data-letter="D" aria-label="Number for statement D"><option value="">Choose</option></select>
+    </div>
+    <div class="statement">
+      <div><span class="statement-label">E.</span> There was very little for early humans to eat.</div>
+      <select class="task2-select" data-letter="E" aria-label="Number for statement E"><option value="">Choose</option></select>
+    </div>
+    <div class="statement">
+      <div><span class="statement-label">F.</span> Wolves got food from early humans.</div>
+      <select class="task2-select" data-letter="F" aria-label="Number for statement F"><option value="">Choose</option></select>
+    </div>
+    <div class="statement">
+      <div><span class="statement-label">G.</span> Wolves started living with humans when agriculture began.</div>
+      <select class="task2-select" data-letter="G" aria-label="Number for statement G"><option value="">Choose</option></select>
+    </div>
+    <div class="statement">
+      <div><span class="statement-label">H.</span> Early humans especially liked very young wolves.</div>
+      <select class="task2-select" data-letter="H" aria-label="Number for statement H"><option value="">Choose</option></select>
+    </div>
+    <p class="hint">Choose a different number (32, 33, 34 or 35) for each of the four statements you select.</p>
+  </section>
+
+  <section class="task" aria-labelledby="task3-title">
+    <h2 id="task3-title">Task 3</h2>
+    <p class="instruction">From the information in the text, indicate who used dogs in the ways listed below.<br>
+    Write the correct letters A–F.<br>
+    <strong>NB You may use any letter more than once.</strong></p>
+
+    <div class="choices" aria-label="Answer choices">
+      <p><strong>A.</strong> the Greeks</p>
+      <p><strong>B.</strong> the French</p>
+      <p><strong>C.</strong> the Egyptians</p>
+      <p><strong>D.</strong> the Romans</p>
+      <p><strong>E.</strong> the English</p>
+      <p><strong>F.</strong> the Native Americans</p>
+    </div>
+
+    <div class="question">
+      <div class="question-text"><span class="number">36</span> in war</div>
+      <select id="q36" aria-label="Answer to question 36"><option value="">Choose</option></select>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="number">37</span> as a source of energy</div>
+      <select id="q37" aria-label="Answer to question 37"><option value="">Choose</option></select>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="number">38</span> as food</div>
+      <select id="q38" aria-label="Answer to question 38"><option value="">Choose</option></select>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="number">39</span> to hunt other animals</div>
+      <select id="q39" aria-label="Answer to question 39"><option value="">Choose</option></select>
+    </div>
+    <div class="question">
+      <div class="question-text"><span class="number">40</span> to work with farm animals</div>
+      <select id="q40" aria-label="Answer to question 40"><option value="">Choose</option></select>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button type="button" id="checkBtn">Check my answers</button>
+    <button type="button" class="secondary" id="resetBtn">Reset answers</button>
+  </div>
+  <section id="results" aria-live="polite">
+    <p id="score"></p>
+    <div id="feedback"></div>
+  </section>
+</main>
+
+<script>
+  const lettersAJ = "ABCDEFGHIJ".split("");
+  const lettersAF = "ABCDEF".split("");
+  const numberChoices = ["32", "33", "34", "35"];
+
+  function addOptions(select, values) {
+    values.forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      select.appendChild(option);
+    });
+  }
+
+  ["q28", "q29", "q30", "q31"].forEach(id => addOptions(document.getElementById(id), lettersAJ));
+  ["q36", "q37", "q38", "q39", "q40"].forEach(id => addOptions(document.getElementById(id), lettersAF));
+  document.querySelectorAll(".task2-select").forEach(select => addOptions(select, numberChoices));
+
+  // Keep the four task 2 number labels unique, as in the original matching task.
+  const task2Selects = [...document.querySelectorAll(".task2-select")];
+  function updateTask2Options(changedSelect) {
+    const used = task2Selects
+      .filter(select => select !== changedSelect && select.value)
+      .map(select => select.value);
+    task2Selects.forEach(select => {
+      [...select.options].forEach(option => {
+        if (!option.value) return;
+        option.disabled = used.includes(option.value) && select.value !== option.value;
+      });
+    });
+  }
+  task2Selects.forEach(select => select.addEventListener("change", () => updateTask2Options(select)));
+
+  const key = {
+    q28: "F", q29: "J", q30: "A", q31: "I",
+    q36: "D", q37: "E", q38: "F", q39: "A", q40: "E"
+  };
+  const task2Correct = ["B", "C", "F", "H"];
+
+  function addFeedback(container, text, isCorrect) {
+    const p = document.createElement("p");
+    p.className = "feedback " + (isCorrect ? "correct" : "incorrect");
+    p.textContent = text;
+    container.appendChild(p);
+  }
+
+  document.getElementById("checkBtn").addEventListener("click", () => {
+    const feedback = document.getElementById("feedback");
+    feedback.replaceChildren();
+    let correctCount = 0;
+    let total = 9;
+
+    Object.entries(key).forEach(([id, answer]) => {
+      const select = document.getElementById(id);
+      const isCorrect = select.value === answer;
+      if (isCorrect) correctCount++;
+      const label = id.replace("q", "");
+      addFeedback(feedback,
+        `Question ${label}: ${select.value ? (isCorrect ? "Correct" : "Not quite") : "Not answered"}.`,
+        isCorrect);
+    });
+
+    const chosenTask2 = task2Selects
+      .filter(select => select.value)
+      .map(select => select.dataset.letter);
+    const task2IsComplete = chosenTask2.length === 4;
+    const task2IsCorrect = task2IsComplete &&
+      task2Correct.every(letter => chosenTask2.includes(letter)) &&
+      chosenTask2.every(letter => task2Correct.includes(letter));
+
+    if (task2IsCorrect) correctCount++;
+    total++;
+    if (task2IsCorrect) {
+      addFeedback(feedback, "Task 2: Correct — you selected B, C, F and H.", true);
+    } else {
+      let message = "Task 2: Not quite. ";
+      if (!task2IsComplete) {
+        message += `You selected ${chosenTask2.length} of the four statements. Select exactly four statements.`;
+      } else {
+        message += "Check which four statements are supported by the text.";
+      }
+      addFeedback(feedback, message, false);
+    }
+
+    document.getElementById("score").textContent = `Your score: ${correctCount} / ${total}`;
+    document.getElementById("results").classList.add("show");
+    document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    document.querySelectorAll("select").forEach(select => {
+      select.value = "";
+      [...select.options].forEach(option => option.disabled = false);
+    });
+    document.getElementById("results").classList.remove("show");
+    document.getElementById("feedback").replaceChildren();
+  });
+</script>
+</body>
+</html>
