@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Українська література — інтерактивні завдання</title>
+<style>
+:root{--ink:#243044;--muted:#667085;--accent:#4967d5;--accent2:#e9edff;--line:#d9deea;--paper:#fff;--bg:#f3f5fa;--good:#e6f6ec;--goodline:#279456;--bad:#fff0ed;--badline:#d65b48}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans",sans-serif;line-height:1.45}
+main{max-width:1180px;margin:auto;padding:24px 20px 44px}
+header{margin-bottom:22px}
+h1{font-size:clamp(25px,3vw,36px);margin:0 0 6px}
+.subtitle{color:var(--muted);margin:0}
+.task{background:var(--paper);border:1px solid #e3e7ef;border-radius:20px;padding:clamp(16px,2.5vw,26px);margin:20px 0;box-shadow:0 5px 18px #2538580a}
+.task h2{font-size:clamp(21px,2.4vw,27px);margin:0 0 5px}
+.instructions{color:var(--muted);margin:0 0 18px}
+.chart-wrap{position:relative;width:100%;max-width:980px;margin:0 auto 18px;aspect-ratio:1000/430;background:#fff;border:1px solid #edf0f5;border-radius:14px;overflow:hidden}
+.chart-wrap svg{position:absolute;inset:0;width:100%;height:100%}
+.chart-slot{position:absolute;transform:translate(-50%,-50%);width:15%;min-height:60px;padding:5px;border:2px dashed #9ba8c2;border-radius:10px;background:#ffffffed;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(10px,1.2vw,14px);color:#64718a;z-index:2;transition:.15s}
+.chart-slot.over,.dropbox.over{border-color:var(--accent);background:var(--accent2)}
+.chart-slot.filled{border-style:solid;border-color:var(--goodline);background:var(--good);color:#1c653a}
+.chart-slot .placed{font-weight:600;color:var(--ink)}
+.slot1{left:9%;top:78%}.slot2{left:35%;top:78%}.slot3{left:48%;top:45%}.slot4{left:62%;top:17%}.slot5{left:76%;top:78%}.slot6{left:91%;top:78%}
+.bank-title{font-weight:700;margin:14px 0 10px}
+.bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px;cursor:grab;touch-action:manipulation;user-select:none;font-size:15px;min-height:54px;display:flex;align-items:center;gap:9px}
+.tile:before{content:"⠿";color:#8b96aa;font-size:20px}
+.tile.selected{outline:3px solid #aab8ff;background:#f2f4ff;border-color:var(--accent)}
+.tile.used{opacity:.42;cursor:default}
+.tile:focus-visible,.chart-slot:focus-visible,.dropbox:focus-visible{outline:3px solid #8298ff;outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+button{border:0;border-radius:11px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:46px}
+.primary{background:var(--accent);color:#fff}.secondary{background:#edf0f6;color:var(--ink)}
+.feedback{font-weight:700;color:var(--muted);min-height:24px}
+.word-bank{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 20px}
+.word-bank .tile{min-height:46px;padding:10px 14px}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dropbox{border:2px dashed #aab4c7;border-radius:15px;min-height:220px;padding:14px;background:#fbfcff;transition:.15s}
+.dropbox h3{font-size:19px;text-align:center;margin:0 0 12px}
+.dropbox .inside{display:flex;flex-direction:column;gap:8px}
+.dropbox .tile{justify-content:center;cursor:default;background:#fff;min-height:43px}
+.dropbox .hint{color:#8993a5;text-align:center;font-size:14px;margin-top:20px}
+.dropbox.correct{border-color:var(--goodline);background:#f5fcf7}
+.dropbox.incorrect{border-color:var(--badline);background:#fff8f6}
+.small-note{font-size:13px;color:var(--muted);margin-top:12px}
+@media(max-width:700px){
+ main{padding:14px 10px 30px}.task{border-radius:15px;padding:14px}
+ .bank{grid-template-columns:1fr}
+ .chart-wrap{aspect-ratio:4/3}
+ .chart-slot{width:25%;min-height:54px;font-size:11px}
+ .slot1{left:14%;top:82%}.slot2{left:37%;top:82%}.slot3{left:48%;top:48%}.slot4{left:62%;top:18%}.slot5{left:77%;top:82%}.slot6{left:91%;top:82%}
+ .boxes{grid-template-columns:1fr}
+ .dropbox{min-height:150px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Українська література</h1>
+<p class="subtitle">Інтерактивні завдання за текстом про Злату</p>
+</header>
+
+<section class="task" id="task1">
+<h2>Завдання 1. Елементи сюжету</h2>
+<p class="instructions">Перетягни кожну картку у відповідне порожнє поле на схемі. На планшеті можна спочатку торкнутися картки, а потім потрібного поля.</p>
+<div class="chart-wrap" aria-label="Схема розвитку сюжету з шістьма порожніми полями">
+<svg viewBox="0 0 1000 430" preserveAspectRatio="none" aria-hidden="true">
+<path d="M20 350 L330 350 L515 55 L700 350 L980 350" fill="none" stroke="#20242c" stroke-width="2"/>
+</svg>
+<div class="chart-slot slot1" data-slot="0" tabindex="0" role="button" aria-label="Поле 1">Перетягни сюди</div>
+<div class="chart-slot slot2" data-slot="1" tabindex="0" role="button" aria-label="Поле 2">Перетягни сюди</div>
+<div class="chart-slot slot3" data-slot="2" tabindex="0" role="button" aria-label="Поле 3">Перетягни сюди</div>
+<div class="chart-slot slot4" data-slot="3" tabindex="0" role="button" aria-label="Поле 4">Перетягни сюди</div>
+<div class="chart-slot slot5" data-slot="4" tabindex="0" role="button" aria-label="Поле 5">Перетягни сюди</div>
+<div class="chart-slot slot6" data-slot="5" tabindex="0" role="button" aria-label="Поле 6">Перетягни сюди</div>
+</div>
+<div class="bank-title">Картки з подіями</div>
+<div class="bank" id="plotBank">
+<div class="tile" draggable="true" data-id="p1" tabindex="0">Злата пришиває очі до іграшкових зайців, які її сестра Танька виготовляє для невеличкої фірми.</div>
+<div class="tile" draggable="true" data-id="p2" tabindex="0">Подарунки: Танька отримала новий телефон на Різдво, а Злата — сертифікат на вивчення англійської мови на свій дванадцятий день народження. Нерівність між двома сестрами у сім’ї.</div>
+<div class="tile" draggable="true" data-id="p3" tabindex="0">Батьки Олесі, Еріка та Злати збираються на нараду. Злата купує необхідні речі для поїздки у табір. Злата не змогла поїхати до табору.</div>
+<div class="tile" draggable="true" data-id="p4" tabindex="0">Танька вирішила не віддавати гроші Златі за виконану роботу. Злата обурюється такою несправедливістю.</div>
+<div class="tile" draggable="true" data-id="p5" tabindex="0">Злата вирішила сама віднести мішок із зайцями до фірми, яка їх продає.</div>
+<div class="tile" draggable="true" data-id="p6" tabindex="0">Коли Злата повертається додому, вони всі разом із батьками і сестрою мають розмову. Вся сім’я залишається вдома, аби вчитися бути справжньою родиною.</div>
+</div>
+<div class="actions"><button class="secondary" id="reset1">Очистити схему</button><button class="primary" id="check1">Перевірити</button><span class="feedback" id="feedback1" aria-live="polite"></span></div>
+</section>
+
+<section class="task" id="task2">
+<h2>Завдання 2. Частини мови</h2>
+<p class="instructions">Прочитай уривок. Розподіли слова з банку у три кошики: іменники, прикметники та дієслова. У кожному кошику має бути по 5 слів.</p>
+<blockquote style="margin:0;padding:14px 16px;border-left:4px solid #9aa9e8;background:#f7f8fc;border-radius:8px">
+Важко дихаючи, Злата йшла до зупинки. Вона знала, куди Танька відносила зайців: у невелику офісну будівлю поблизу. Раніше там був дитячий садок. Вона зараз віддасть той мішок просто так. Хай і Танька нічого не отримає. Хай і вона хоч раз відчує те, що й Злата.<br><br>
+Лише постукавши в металеві двері, дівчинка помітила чорну кнопку дзвоника. Легенько натиснула, а він так заверещав, що вона аж підскочила. На порозі перед Златою з’явилась… учителька історії в чорній вовняній сукні під горло.
+</blockquote>
+<div class="bank-title">Слова для розподілу</div>
+<div class="word-bank" id="wordBank">
+<div class="tile" draggable="true" data-word="зупинки" data-type="noun" tabindex="0">зупинки</div>
+<div class="tile" draggable="true" data-word="зайців" data-type="noun" tabindex="0">зайців</div>
+<div class="tile" draggable="true" data-word="будівлю" data-type="noun" tabindex="0">будівлю</div>
+<div class="tile" draggable="true" data-word="садок" data-type="noun" tabindex="0">садок</div>
+<div class="tile" draggable="true" data-word="кнопку" data-type="noun" tabindex="0">кнопку</div>
+<div class="tile" draggable="true" data-word="невелику" data-type="adj" tabindex="0">невелику</div>
+<div class="tile" draggable="true" data-word="дитячий" data-type="adj" tabindex="0">дитячий</div>
+<div class="tile" draggable="true" data-word="металеві" data-type="adj" tabindex="0">металеві</div>
+<div class="tile" draggable="true" data-word="чорну" data-type="adj" tabindex="0">чорну</div>
+<div class="tile" draggable="true" data-word="вовняній" data-type="adj" tabindex="0">вовняній</div>
+<div class="tile" draggable="true" data-word="йшла" data-type="verb" tabindex="0">йшла</div>
+<div class="tile" draggable="true" data-word="знала" data-type="verb" tabindex="0">знала</div>
+<div class="tile" draggable="true" data-word="віддасть" data-type="verb" tabindex="0">віддасть</div>
+<div class="tile" draggable="true" data-word="отримає" data-type="verb" tabindex="0">отримає</div>
+<div class="tile" draggable="true" data-word="з’явилась" data-type="verb" tabindex="0">з’явилась</div>
+</div>
+<div class="boxes">
+<div class="dropbox" data-type="noun" tabindex="0"><h3>Іменники</h3><div class="inside"></div><div class="hint">Перетягни 5 іменників</div></div>
+<div class="dropbox" data-type="adj" tabindex="0"><h3>Прикметники</h3><div class="inside"></div><div class="hint">Перетягни 5 прикметників</div></div>
+<div class="dropbox" data-type="verb" tabindex="0"><h3>Дієслова</h3><div class="inside"></div><div class="hint">Перетягни 5 дієслів</div></div>
+</div>
+<div class="actions"><button class="secondary" id="reset2">Почати спочатку</button><button class="primary" id="check2">Перевірити</button><span class="feedback" id="feedback2" aria-live="polite"></span></div>
+<p class="small-note">Порада: на планшеті торкнися слова, а потім кошика, до якого хочеш його додати. Щоб повернути слово, торкнися його в кошику.</p>
+</section>
+</main>
+<script>
+let selected=null;
+function selectTile(tile){
+ if(tile.classList.contains('used')) return;
+ document.querySelectorAll('.tile.selected').forEach(x=>x.classList.remove('selected'));
+ selected=tile; tile.classList.add('selected');
+}
+function clearSelection(){document.querySelectorAll('.tile.selected').forEach(x=>x.classList.remove('selected'));selected=null}
+function makeDraggable(tile){
+ tile.addEventListener('click',()=>{if(tile.closest('.dropbox')){document.getElementById('wordBank').appendChild(tile);tile.classList.remove('used');tile.style.cursor='grab';return;}selectTile(tile)});
+ tile.addEventListener('dragstart',e=>{if(tile.classList.contains('used')){e.preventDefault();return;}e.dataTransfer.setData('text/plain',tile.dataset.id||tile.dataset.word);selectTile(tile)});
+}
+document.querySelectorAll('.tile').forEach(makeDraggable);
+function addPlot(tile,slot){
+ if(!tile||slot.querySelector('.placed'))return;
+ const id=tile.dataset.id;
+ slot.innerHTML='<span class="placed"></span>';slot.querySelector('.placed').textContent=tile.textContent;
+ slot.dataset.answer=id;tile.classList.add('used');tile.classList.remove('selected');tile.style.cursor='default';clearSelection();
+}
+document.querySelectorAll('.chart-slot').forEach(slot=>{
+ slot.addEventListener('dragover',e=>{e.preventDefault();slot.classList.add('over')});
+ slot.addEventListener('dragleave',()=>slot.classList.remove('over'));
+ slot.addEventListener('drop',e=>{e.preventDefault();slot.classList.remove('over');const id=e.dataTransfer.getData('text/plain');const tile=document.querySelector('#plotBank [data-id="'+id+'"]');addPlot(tile,slot)});
+ slot.addEventListener('click',()=>{if(selected&&selected.dataset.id)addPlot(selected,slot)});
+});
+document.getElementById('reset1').onclick=()=>{
+ document.querySelectorAll('.chart-slot').forEach(s=>{s.innerHTML='Перетягни сюди';delete s.dataset.answer});
+ document.querySelectorAll('#plotBank .tile').forEach(t=>{t.classList.remove('used');t.style.cursor='grab'});clearSelection();document.getElementById('feedback1').textContent='';
+};
+document.getElementById('check1').onclick=()=>{
+ const correct=['p1','p2','p3','p4','p5','p6'];let count=0;
+ document.querySelectorAll('.chart-slot').forEach((s,i)=>{s.style.borderColor=s.dataset.answer===correct[i]?'#279456':'#d65b48';if(s.dataset.answer===correct[i])count++});
+ document.getElementById('feedback1').textContent=count===6?'Чудово! Усі події розміщено правильно.':`Правильно: ${count} із 6. Спробуй ще раз!`;
+};
+document.querySelectorAll('.dropbox').forEach(box=>{
+ box.addEventListener('dragover',e=>{e.preventDefault();box.classList.add('over')});
+ box.addEventListener('dragleave',()=>box.classList.remove('over'));
+ box.addEventListener('drop',e=>{
+  e.preventDefault();box.classList.remove('over');const word=e.dataTransfer.getData('text/plain');
+  const tile=document.querySelector('#wordBank [data-word="'+CSS.escape(word)+'"]');if(tile)addWord(tile,box);
+ });
+ box.addEventListener('click',()=>{if(selected&&selected.dataset.word)addWord(selected,box)});
+});
+function addWord(tile,box){
+ if(!tile||box.querySelectorAll('.tile').length>=5)return;
+ box.querySelector('.inside').appendChild(tile);tile.classList.remove('selected');tile.style.cursor='pointer';clearSelection();
+ box.querySelector('.hint').style.display='none';
+}
+document.getElementById('reset2').onclick=()=>{
+ const bank=document.getElementById('wordBank');
+ document.querySelectorAll('.dropbox .tile').forEach(t=>{bank.appendChild(t);t.style.cursor='grab'});
+ document.querySelectorAll('.dropbox').forEach(b=>{b.querySelector('.hint').style.display='block';b.classList.remove('correct','incorrect')});
+ document.getElementById('feedback2').textContent='';clearSelection();
+};
+document.getElementById('check2').onclick=()=>{
+ let total=0,correct=0;
+ document.querySelectorAll('.dropbox').forEach(box=>{
+  const items=box.querySelectorAll('.tile');total+=items.length;
+  const ok=items.length===5&&[...items].every(t=>t.dataset.type===box.dataset.type);
+  box.classList.toggle('correct',ok);box.classList.toggle('incorrect',!ok);
+  if(ok)correct++;
+ });
+ document.getElementById('feedback2').textContent=correct===3&&total===15?'Чудово! Усі слова розподілено правильно.':`Правильно заповнених кошиків: ${correct} із 3. Перевір кількість і частини мови.`;
+};
+</script>
+</body>
+</html>
