@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Минулий час та аудіювання</title>
+<style>
+:root{--ink:#26334a;--muted:#65738a;--green:#287b58;--blue:#315eaa;--line:#d9e2ed}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.5 Arial,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(12px,2.5vw,28px)}
+header{padding:22px clamp(16px,3vw,30px);border-radius:22px;background:linear-gradient(115deg,#e9f7ee,#eef4ff);border:1px solid #d5e8dc;margin-bottom:18px}
+h1{margin:0;color:#245b48;font-size:clamp(27px,4vw,40px);line-height:1.15}header p{margin:8px 0 0;color:#52677a}
+.task{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2.4vw,24px);margin:16px 0;box-shadow:0 5px 18px #26334a0a}.task.two{background:linear-gradient(135deg,#f7f9ff,#fff);border-color:#d8e2f4}
+.task-head{display:flex;align-items:center;gap:12px;margin-bottom:5px}.num{width:42px;height:42px;flex:none;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:22px;font-weight:800}.two .num{background:var(--blue)}
+h2{margin:0;font-size:clamp(20px,2.6vw,27px)}.instruction{margin:0 0 17px 54px;color:var(--muted)}
+.qa{border:1px solid #dce8e0;border-radius:15px;padding:14px;margin:12px 0;background:#fbfefc}.question{font-weight:700;color:#235b46;margin-bottom:9px;font-size:clamp(16px,2vw,18px)}.answer{font-size:clamp(15px,1.8vw,17px);line-height:2}
+.blank{display:inline-block;width:clamp(92px,13vw,145px);height:34px;margin:0 3px;padding:2px 7px;border:0;border-bottom:2px solid #6c9c80;border-radius:5px 5px 0 0;background:#f0f8f2;color:#1f4938;font:inherit;font-weight:700;text-align:center}.blank:focus{background:#e2f2e7;outline:2px solid #b9dfc7}.blank.correct{border-bottom:3px solid #2a9b57;background:#e7f8ed}.blank.incorrect{border-bottom:3px solid #c94b4b;background:#fff0f0}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px}button{border:0;border-radius:11px;padding:12px 18px;min-height:46px;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}.primary{background:var(--green);color:white}.secondary{background:#edf1f6;color:#34445d}.status{min-height:24px;color:var(--muted);font-weight:700}
+.audio-panel{padding:15px;border-radius:14px;background:#f3f7ff;border:1px solid #dce6f7;margin:12px 0 16px}.upload-label{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #b9c9e3;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;min-height:46px}input[type=file]{position:absolute;width:1px;height:1px;opacity:0}#audioPlayer{display:none;width:100%;margin-top:13px}.audio-note{font-size:14px;color:var(--muted);margin:9px 0 0}
+.sort-list{display:flex;flex-direction:column;gap:9px}.sort-item{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;background:#fff;border:1px solid #d8e2f1;border-radius:13px;min-width:0}.handle{width:36px;height:36px;border-radius:10px;background:#eaf0fb;color:#355b99;display:grid;place-items:center;font-weight:800}.sentence{font-size:clamp(14px,1.8vw,16px);font-weight:600}.move-controls{display:flex;gap:5px}.move-controls button{min-width:42px;min-height:42px;padding:7px;background:#edf2fb;color:#315eaa;font-size:19px}.move-controls button:disabled{opacity:.3;cursor:not-allowed}.sort-item.dragging{opacity:.45}.sort-item.drop-target{border:2px dashed #4777c4;background:#f1f6ff}
+@media(max-width:650px){.instruction{margin-left:0}.sort-item{grid-template-columns:34px minmax(0,1fr) auto;gap:7px;padding:8px}.handle{width:30px;height:34px}.move-controls{flex-direction:column}.move-controls button{min-width:38px;min-height:35px}.qa{padding:11px}}
+@media print{body{background:#fff}.task{box-shadow:none;break-inside:avoid}button,.audio-panel{display:none!important}}
+</style></head><body><main>
+<header><h1>Минулий час та аудіювання</h1><p>Виконай два завдання. Уважно читай, слухай і перевіряй свої відповіді.</p></header>
+<section class="task"><div class="task-head"><span class="num">1</span><h2>Постав дієслова в минулий час</h2></div>
+<p class="instruction">Прочитай запитання та доповни відповіді. Впиши правильні форми дієслів у минулому часі.</p>
+<div class="qa"><div class="question">1. Богдане, що ти робив вчора ввечері після школи?</div><div class="answer">Спочатку я <input class="blank" data-answer="прибирав" aria-label="прибирав"> у кімнаті, потім я <input class="blank" data-answer="робив" aria-label="робив"> домашнє завдання, а потім ми з друзями <input class="blank" data-answer="гуляли" aria-label="гуляли"> у парку.</div></div>
+<div class="qa"><div class="question">2. Що ви робили цього літа на канікулах?</div><div class="answer">Ми з сім’єю багато <input class="blank" data-answer="подорожували" aria-label="подорожували"> по Україні, <input class="blank" data-answer="їздили" aria-label="їздили"> на природу, <input class="blank" data-answer="гуляли" aria-label="гуляли"> в парку, <input class="blank" data-answer="готували" aria-label="готували"> разом їсти та <input class="blank" data-answer="ловили" aria-label="ловили"> рибу.</div></div>
+<div class="qa"><div class="question">3. Олено, що ти робила у літньому таборі?</div><div class="answer">Я багато <input class="blank" data-answer="грала" aria-label="грала"> в теніс, <input class="blank" data-answer="співала" aria-label="співала"> караоке, <input class="blank" data-answer="малювала" aria-label="малювала"> картини, <input class="blank" data-answer="грала" aria-label="грала"> на піаніно та <input class="blank" data-answer="писала" aria-label="писала"> листи додому.</div></div>
+<div class="qa"><div class="question">4. Що ви з сестрою любили робити у дитинстві?</div><div class="answer">Ми <input class="blank" data-answer="грали" aria-label="грали"> у комп’ютерні ігри, <input class="blank" data-answer="каталися" aria-label="каталися"> на лижах та ковзанах, <input class="blank" data-answer="дивилися" aria-label="дивилися"> улюблені серіали, <input class="blank" data-answer="їли" aria-label="їли"> шоколад і цукерки, <input class="blank" data-answer="слухали" aria-label="слухали"> музику та ніколи не <input class="blank" data-answer="сиділи" aria-label="сиділи"> вдома.</div></div>
+<div class="actions"><button class="primary" id="checkVerbs">Перевірити відповіді</button><button class="secondary" id="resetVerbs">Очистити відповіді</button><span class="status" id="verbStatus" aria-live="polite"></span></div></section>
+<section class="task two"><div class="task-head"><span class="num">2</span><h2>Аудіювання: розташуй речення в правильному порядку</h2></div>
+<p class="instruction">Завантаж аудіофайл або відеофайл зі звуком. Прослухай його та перемісти речення в тому порядку, у якому ти їх почуєш. Використовуй стрілки вгору й вниз або перетягування.</p>
+<div class="audio-panel">
+<div style="font-weight:700;margin-bottom:8px">Прослухай запис:</div>
+<audio controls preload="metadata" style="display:block;width:100%">
+  <source src="hobby_and_interest_audio.mp3" type="audio/mpeg">
+  Ваш браузер не підтримує відтворення аудіо.
+</audio>
+<div class="audio-note">Натисни кнопку відтворення, щоб прослухати запис.</div>
+</div>
+<div class="sort-list" id="sortList" aria-label="Речення для впорядкування"></div>
+<div class="actions"><button class="primary" id="checkOrder">Перевірити порядок</button><button class="secondary" id="shuffleOrder">Перемішати речення</button><button class="secondary" id="resetOrder">Початковий порядок</button><span class="status" id="orderStatus" aria-live="polite"></span></div></section>
+</main>
+<script>
+const original=["Привіт!","Я Ганна у мене двоє дітей.","Я хочу, щоб мої діти росли здорові та розумні.","Моя молодша донька Тетяна ходить у спортивну школу.","Там вона займається волейболом та вчиться грати в шахи.","Моя старша донька Соломія обожнює танці та музику.","Вона ходить у музичну школу.","Обидві дівчинки займаються малюванням та люблять читати.","Я дуже рада що в моїх дітей багато захоплень."];
+const $=id=>document.getElementById(id);
+$("checkVerbs").onclick=()=>{let n=0;document.querySelectorAll(".blank").forEach(x=>{let ok=x.value.trim().toLocaleLowerCase("uk-UA")===x.dataset.answer;x.classList.toggle("correct",ok);x.classList.toggle("incorrect",!ok);if(ok)n++;});$("verbStatus").textContent=n===19?"Чудово! Усі 19 дієслів правильні.":`Правильно: ${n} із 19. Перевір виділені поля.`};
+$("resetVerbs").onclick=()=>{document.querySelectorAll(".blank").forEach(x=>{x.value="";x.classList.remove("correct","incorrect")});$("verbStatus").textContent=""};
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+let items=shuffle(original),dragFrom=null;
+function render(){let root=$("sortList");root.innerHTML="";items.forEach((sentence,i)=>{let row=document.createElement("div");row.className="sort-item";row.draggable=true;
+let no=document.createElement("div");no.className="handle";no.textContent=i+1;
+let txt=document.createElement("div");txt.className="sentence";txt.textContent=sentence;
+let ctr=document.createElement("div");ctr.className="move-controls";
+let up=document.createElement("button");up.textContent="↑";up.setAttribute("aria-label","Перемістити вгору");up.disabled=i===0;up.onclick=()=>move(i,i-1);
+let down=document.createElement("button");down.textContent="↓";down.setAttribute("aria-label","Перемістити вниз");down.disabled=i===items.length-1;down.onclick=()=>move(i,i+1);ctr.append(up,down);row.append(no,txt,ctr);
+row.ondragstart=e=>{dragFrom=i;row.classList.add("dragging");e.dataTransfer.setData("text/plain",String(i))};row.ondragend=()=>{dragFrom=null;row.classList.remove("dragging");document.querySelectorAll(".drop-target").forEach(x=>x.classList.remove("drop-target"))};
+row.ondragover=e=>{e.preventDefault();row.classList.add("drop-target")};row.ondragleave=()=>row.classList.remove("drop-target");row.ondrop=e=>{e.preventDefault();row.classList.remove("drop-target");let from=dragFrom??Number(e.dataTransfer.getData("text/plain"));if(from!==i)move(from,i)};root.append(row)})}
+function move(a,b){if(b<0||b>=items.length)return;let x=items.splice(a,1)[0];items.splice(b,0,x);render();$("orderStatus").textContent=""}
+$("shuffleOrder").onclick=()=>{items=shuffle(original);render();$("orderStatus").textContent="Речення перемішано. Прослухай аудіо та впорядкуй їх."};
+$("resetOrder").onclick=()=>{items=[...original];render();$("orderStatus").textContent="Відновлено початковий порядок."};
+$("checkOrder").onclick=()=>{let n=items.filter((x,i)=>x===original[i]).length;$("orderStatus").textContent=n===9?"Чудово! Усі речення розташовано правильно.":`Правильно на своїх місцях: ${n} із 9. Спробуй ще раз.`};
+render();
+
+</script></body></html>
